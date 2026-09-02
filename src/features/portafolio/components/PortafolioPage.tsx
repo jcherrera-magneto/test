@@ -5,7 +5,7 @@ import { ProyectoCard } from './ProyectoCard'
 import styles from './PortafolioPage.module.css'
 
 export function PortafolioPage() {
-  const { loading, periodo, proyectos } = useProyectos()
+  const { loading, error, periodo, proyectos } = useProyectos()
   const kpis = calcularKpis(proyectos)
 
   return (
@@ -16,6 +16,8 @@ export function PortafolioPage() {
         <p className={styles.status} role="status">
           Cargando
         </p>
+      ) : error ? (
+        <p className={styles.error}>{error}</p>
       ) : (
         <>
           <section className={styles.grid}>
