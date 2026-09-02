@@ -1,0 +1,13 @@
+.page {
+  padding: 1.5rem;
+}
+
+.periodo {
+  margin: 0 0 1rem;
+}
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
