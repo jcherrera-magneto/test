@@ -20,6 +20,9 @@ export function PortafolioPage() {
         <p className={styles.error}>{error}</p>
       ) : (
         <>
+          <button type="button" disabled title="Próximamente">
+            + Nuevo proyecto
+          </button>
           <section className={styles.grid}>
             <KpiCard etiqueta="En tiempo" valor={kpis.en_tiempo} />
             <KpiCard etiqueta="En riesgo" valor={kpis.en_riesgo} />
