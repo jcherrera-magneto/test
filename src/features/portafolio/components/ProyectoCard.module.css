@@ -1,0 +1,28 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.nombre {
+  margin: 0;
+}
+
+.area,
+.badge,
+.paso,
+.fecha,
+.iniciales {
+  margin: 0;
+}
+
+.avance {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.barra {
+  height: 0.5rem;
+  background: currentColor;
+}
