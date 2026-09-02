@@ -11,3 +11,7 @@
   flex-wrap: wrap;
   gap: 1rem;
 }
+
+.status {
+  margin: 0;
+}
