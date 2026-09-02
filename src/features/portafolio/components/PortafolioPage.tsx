@@ -1,14 +1,23 @@
+import { calcularKpis } from '../calcularKpis'
 import { useProyectos } from '../hooks/useProyectos'
+import { KpiCard } from './KpiCard'
 import { ProyectoCard } from './ProyectoCard'
 import styles from './PortafolioPage.module.css'
 
 export function PortafolioPage() {
   const { periodo, proyectos } = useProyectos()
+  const kpis = calcularKpis(proyectos)
 
   return (
     <main className={styles.page}>
       <h1>Portafolio de innovación</h1>
       {periodo ? <p className={styles.periodo}>{periodo}</p> : null}
+      <section className={styles.grid}>
+        <KpiCard etiqueta="En tiempo" valor={kpis.en_tiempo} />
+        <KpiCard etiqueta="En riesgo" valor={kpis.en_riesgo} />
+        <KpiCard etiqueta="Atrasados" valor={kpis.atrasados} />
+        <KpiCard etiqueta="Avance global" valor={`${kpis.avance_global}%`} />
+      </section>
       <section className={styles.grid}>
         {proyectos.map((proyecto) => (
           <ProyectoCard key={proyecto.id} proyecto={proyecto} />
