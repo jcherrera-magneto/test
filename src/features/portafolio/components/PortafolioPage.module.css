@@ -13,6 +13,7 @@
 }
 
 .status,
-.error {
+.error,
+.vacio {
   margin: 0;
 }

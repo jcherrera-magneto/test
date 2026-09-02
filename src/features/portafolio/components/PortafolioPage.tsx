@@ -26,11 +26,15 @@ export function PortafolioPage() {
             <KpiCard etiqueta="Atrasados" valor={kpis.atrasados} />
             <KpiCard etiqueta="Avance global" valor={`${kpis.avance_global}%`} />
           </section>
-          <section className={styles.grid}>
-            {proyectos.map((proyecto) => (
-              <ProyectoCard key={proyecto.id} proyecto={proyecto} />
-            ))}
-          </section>
+          {proyectos.length === 0 ? (
+            <p className={styles.vacio}>Aún no hay proyectos en este periodo</p>
+          ) : (
+            <section className={styles.grid}>
+              {proyectos.map((proyecto) => (
+                <ProyectoCard key={proyecto.id} proyecto={proyecto} />
+              ))}
+            </section>
+          )}
         </>
       )}
     </main>
