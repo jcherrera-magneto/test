@@ -1,0 +1,53 @@
+# estandares.lock · congelado en G2 para CH-0001
+monorepo:
+  gestor: npm workspaces
+  paquetes: [apps/api, apps/web]
+  raiz:
+    scripts: { dev: "concurrently api+web", test: "npm run test -ws", lint: "npm run lint -ws" }
+  compartido: packages/contracts/   # tipos TS generados a mano desde contratos/*.md; único lugar donde viven
+
+apps/api:
+  stack: Node 20 + TypeScript + Express 4
+  db: SQLite vía better-sqlite3 (archivo data/innovacion.db; en tests, ":memory:")
+  migraciones: SQL plano en src/db/migrations/NNN_*.sql, aplicadas al arrancar
+  seed: src/db/seed.ts, idempotente (`npm run seed`)
+  estructura:
+    src/app.ts                 # crea la app Express (sin listen) — es lo que testean
+    src/server.ts              # listen
+    src/db/                    # conexión, migraciones, seed
+    src/modules/<modulo>/      # router.ts · service.ts · repo.ts · <modulo>.test.ts
+  tests:
+    runner: vitest
+    http: supertest contra `createApp({ db: ":memory:" })`
+    comando_base: "npm run test -w apps/api"
+    comando_filtrado: "npx vitest run <ruta> --root apps/api"
+  lint: "npm run lint -w apps/api"   # eslint + tsc --noEmit
+  convenciones:
+    - Errores: middleware único; responder `{ error: string }` con el status correcto.
+    - Nada de lógica en router.ts; el router llama al service, el service al repo.
+    - Fechas: ISO 8601 en string; SQLite guarda TEXT.
+    - Derivaciones (ej. `estado`) se calculan en service, no en SQL ni en front.
+
+apps/web:
+  stack: React 18 + TypeScript + Vite
+  tests:
+    runner: vitest
+    ui: "@testing-library/react" + "@testing-library/jest-dom"
+    ubicacion: junto al componente, sufijo .test.tsx
+    comando_base: "npm run test -w apps/web"
+    comando_filtrado: "npx vitest run <ruta> --root apps/web"
+  lint: "npm run lint -w apps/web"
+  estructura:
+    src/features/<feature>/components/
+    src/features/<feature>/api/      # cliente fetch; importa tipos de packages/contracts
+    src/features/<feature>/hooks/
+  convenciones:
+    - Componentes funcionales, props tipadas con interface.
+    - Tipos del contrato se importan de packages/contracts; no se redefinen.
+    - Datos vienen por hook; los componentes de presentación no hacen fetch.
+    - CSS modules; sin librerías de UI.
+    - Texto de UI en español.
+    - Los tests mockean `fetch`; nunca red.
+    - URL base de la API por `import.meta.env.VITE_API_URL`.
+
+commits: "feat(<tarea>/<subtarea>): <título>"
