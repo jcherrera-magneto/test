@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:149ab455b95820bc55719257f7af73c122829b646e3407df71f6e599c5aee2c8",
+  "claims": [
+    {
+      "id": "claim_ddcde0aa7f2d4f79911a65ca197943fa",
+      "statement": "createApp({ dbPath }) crea Express, abre SQLite, ejecuta migrate y expone la conexión en app.locals.db, sin registrar rutas ni hacer listen.",
+      "evidence": [
+        {
+          "resource": "repo://apps/api/src/app.ts",
+          "version": "repo-file-v1:sha256:66e0b7634113466558a8314e3fe85c40e3235bd043ae5b09b54653d79bac95d7"
+        }
+      ]
+    },
+    {
+      "id": "claim_f82c186654fa42618b731fcd801ff8db",
+      "statement": "migrate ejecuta todos los archivos .sql de db/migrations en orden en cada llamada, sin registrar cuáles se aplicaron.",
+      "evidence": [
+        {
+          "resource": "repo://apps/api/src/db/migrate.ts",
+          "version": "repo-file-v1:sha256:22615583bb7667f98c111790033eb8156fb96c8f1a7faf4df7f62f4273f81607"
+        }
+      ]
+    },
+    {
+      "id": "claim_3fce5743b4e34ce3bb13cc7dbee350de",
+      "statement": "La tabla proyectos se crea con CREATE TABLE IF NOT EXISTS y restringe paso_numero a 1..5 y avance a 0..100.",
+      "evidence": [
+        {
+          "resource": "repo://apps/api/src/db/migrations/001_proyectos.sql",
+          "version": "repo-file-v1:sha256:531a7020706cc4b06ff897e2ed2fae9a5d106ffd65ac5edc95c8bf4a017be02b"
+        }
+      ]
+    },
+    {
+      "id": "claim_8882e86554e84c8991022d0d44da2884",
+      "statement": "El contrato especifica GET /api/innovacion/proyectos con estado derivado de dias_delta y orden por fecha_meta y nombre.",
+      "evidence": [
+        {
+          "resource": "repo://openspec/changes/changes/CH-0001-innovation-tracker/contratos/proyectos-api.md",
+          "version": "repo-file-v1:sha256:80db14f406e554ecd566035d976aa6d0f4b5eca9dc9f0d1c48257104d9c581ad"
+        }
+      ]
+    },
+    {
+      "id": "claim_5806f7fbeda2414aac97fcc43987e849",
+      "statement": "Los tipos Proyecto, ProyectosResponse y ErrorResponse están definidos en packages/contracts.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/src/proyectos.ts",
+          "version": "repo-file-v1:sha256:6bf709445da7afdfd8ce4119cb8b9466ee9e0252b9b38f93e02e613d2a0a260b"
+        }
+      ]
+    },
+    {
+      "id": "claim_f5553e1f45ed48f6bbc51c31473d8709",
+      "statement": "apps/api no declara el paquete contracts como dependencia.",
+      "evidence": [
+        {
+          "resource": "repo://apps/api/package.json",
+          "version": "repo-file-v1:sha256:c6ea9cf7247e3729690027e6473948f9e3965a51a874eb5a0aff77ce81138f65"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.5.2",
+    "at": "2026-12-22T20:32:14.889Z"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "pages": {
+    "/openwiki/api-proyectos.md": {
+      "gitHead": "3d15abaa9715e3a335cec64d14f117a8412f9124",
+      "sourceFingerprint": "sha256:c4d38821a052aa3971e0e7f810f466d007a28c5525c4fe3eae19a1e058a6b791",
+      "pageVersion": "sha256:149ab455b95820bc55719257f7af73c122829b646e3407df71f6e599c5aee2c8",
+      "completedBy": "claude-code",
+      "completedRunId": "156b4f1a-a3b6-4921-a313-a643ba8f757d"
+    },
+    "/openwiki/operacion-y-harness.md": {
+      "gitHead": "3d15abaa9715e3a335cec64d14f117a8412f9124",
+      "sourceFingerprint": "sha256:c4d38821a052aa3971e0e7f810f466d007a28c5525c4fe3eae19a1e058a6b791",
+      "pageVersion": "sha256:1bcc3b53bc27b82a2f4c4b41cceee3adbe260a74e0c36cf78bbcfe9c720ed57f",
+      "completedBy": "claude-code",
+      "completedRunId": "156b4f1a-a3b6-4921-a313-a643ba8f757d"
+    },
+    "/openwiki/quickstart.md": {
+      "pageVersion": "sha256:d843bf557c87a12a05dafd078cc076637b299409e465bc4c2a8ebbf20566322a",
+      "completedBy": "claude-code",
+      "completedRunId": "275b3bdf-750d-4b97-9dff-369e044bd47f",
+      "gitHead": "3d15abaa9715e3a335cec64d14f117a8412f9124",
+      "sourceFingerprint": "sha256:49f8183bb1d10258aba72a0a4ecd3a7f48d7d5c8ed133ff5def36bcdecf9ff1f"
+    }
+  }
+}
