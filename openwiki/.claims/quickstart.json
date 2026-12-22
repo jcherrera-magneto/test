@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:d843bf557c87a12a05dafd078cc076637b299409e465bc4c2a8ebbf20566322a",
+  "claims": [
+    {
+      "id": "claim_4ea755ce858944a0bab824a0737e87bb",
+      "statement": "El punto de entrada de la API es createApp({ dbPath }) y no existen endpoints ni listen.",
+      "evidence": [
+        {
+          "resource": "repo://apps/api/src/app.ts",
+          "version": "repo-file-v1:sha256:66e0b7634113466558a8314e3fe85c40e3235bd043ae5b09b54653d79bac95d7"
+        }
+      ]
+    },
+    {
+      "id": "claim_ee93757824b14c16b1f77d6caf391045",
+      "statement": "packages/contracts exporta los tipos como contracts y contracts/proyectos.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/package.json",
+          "version": "repo-file-v1:sha256:e76413756927186d4a7aac6f64929ff6eb2452197387e3da6f6fd3726f4a5b8c"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.5.2",
+    "at": "2026-12-22T20:33:35.812Z"
+  }
+}

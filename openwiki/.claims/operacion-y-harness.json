@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:1bcc3b53bc27b82a2f4c4b41cceee3adbe260a74e0c36cf78bbcfe9c720ed57f",
+  "claims": [
+    {
+      "id": "claim_a5c43159896c4f01a8935293a28da5a9",
+      "statement": "El monorepo usa workspaces apps/api y packages/contracts y sus scripts raíz son test y lint, sin dev.",
+      "evidence": [
+        {
+          "resource": "repo://package.json",
+          "version": "repo-file-v1:sha256:2ccfb7635774d83889044caf3f5e13798bb19b7813d8fe87c7c99702a21510ca"
+        }
+      ]
+    },
+    {
+      "id": "claim_d6d0a01ce1024dcbaac92e880fa1b513",
+      "statement": "Las pruebas de contracts son solo de typecheck sobre archivos *.test-d.ts.",
+      "evidence": [
+        {
+          "resource": "repo://packages/contracts/vitest.config.ts",
+          "version": "repo-file-v1:sha256:6d5966f2c3649dd72e55c1b8e62dd4c02c1995109f17ce5f8ae776b5b266ce5e"
+        }
+      ]
+    },
+    {
+      "id": "claim_d50d6311d18d4be3be3557dba8b11832",
+      "statement": "El harness define un ciclo subtareas, tests, coder y validador con tests inmutables y máximo de reintentos.",
+      "evidence": [
+        {
+          "resource": "repo://openspec/CONTRATOS-NIVEL2.md",
+          "version": "repo-file-v1:sha256:0cabd901dd3200a7589ed7be4986a20edb50f03ac7158ef612783e337cd15962"
+        }
+      ]
+    },
+    {
+      "id": "claim_b49f8969099f467589b5e1f6171d6a23",
+      "statement": "estandares.lock declara apps/web, seed.ts, server.ts, eslint y createApp({ db }).",
+      "evidence": [
+        {
+          "resource": "repo://openspec/changes/changes/CH-0001-innovation-tracker/estandares.lock",
+          "version": "repo-file-v1:sha256:1c0130803b06cc138d2889c229a98faa6043b17536fb4e66f23f4fda1de8c137"
+        }
+      ]
+    },
+    {
+      "id": "claim_f6ebf8f04d8d47898413c559c2643d7f",
+      "statement": "T-001 está en fase tests con subtarea actual ST-003.",
+      "evidence": [
+        {
+          "resource": "repo://openspec/changes/changes/CH-0001-innovation-tracker/estado/T-001.md",
+          "version": "repo-file-v1:sha256:d40281ec12689477c0124f9af2c5f3a4172a0f0905c9bd32a61ce099fdb421e6"
+        }
+      ]
+    },
+    {
+      "id": "claim_e30915674ada4906aa3db99b0b74d06b",
+      "statement": "ST-001 y ST-002 están aprobadas y ST-003 a ST-010 pendientes.",
+      "evidence": [
+        {
+          "resource": "repo://openspec/changes/changes/CH-0001-innovation-tracker/subtareas/T-001.md",
+          "version": "repo-file-v1:sha256:ae31727a8fffb6fc5b5409f6525f5676fec02ff4780fb8bdd350b9fcffcda514"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.5.2",
+    "at": "2026-12-22T20:32:14.889Z"
+  }
+}

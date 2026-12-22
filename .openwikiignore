@@ -1,0 +1,15 @@
+node_modules/
+.atl/
+dist/
+build/
+coverage/
+*.db
+*.sqlite*
+.env
+.env.*
+secrets/
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
